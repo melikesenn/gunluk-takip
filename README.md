@@ -2,6 +2,17 @@
 
 İngilizce çalışması, su, yemek ve sporu günlük olarak kaydetmek için basit bir HTML uygulaması.
 
+## Canlı adres (iPhone / iPad)
+
+**https://melikesenn.github.io/gunluk-takip/**
+
+Safari’de aç. İstersen **Paylaş → Ana Ekrana Ekle** ile kısayol oluşturabilirsin; uygulama gibi tam ekran açılır ama App Store’dan kurulum gerekmez.
+
+- Veriler **o telefonun Safari tarayıcısında** saklanır.
+- Gizli sekmede açarsan kayıtlar kalıcı olmaz.
+- Safari ayarlarından site verilerini temizlersen kayıtlar silinir. Ara ara **Dışa aktar** ile JSON yedeği al.
+- Bilgisayarda girdiğin eski kayıtlar varsa: bilgisayarda **Dışa aktar** → telefonda **İçe aktar**.
+
 ## Neler var?
 
 - Tarih seçimi (her gün ayrı kayıt)
@@ -32,6 +43,22 @@ Sonra tarayıcıda `http://localhost:8000` aç.
 Alternatif olarak `index.html` dosyasına çift tıklayarak da açabilirsin; ancak bazı tarayıcılarda dosya modunda davranış farklı olabilir.
 
 ## GitHub Pages'e yükleme
+
+Bu proje zaten **melikesenn/gunluk-takip** deposunda ve GitHub Pages’te yayında:
+
+```text
+https://melikesenn.github.io/gunluk-takip/
+```
+
+Bundan sonraki değişiklikler için `main` dalına push yeterlidir; GitHub Pages otomatik güncellenir:
+
+```sh
+git add .
+git commit -m "Değişiklik açıklaması"
+git push
+```
+
+Sıfırdan başka bir hesapta yayınlamak istersen:
 
 1. GitHub'da yeni bir repo oluştur (örn. `gunluk-takip`).
 2. Bu klasördeki dosyaları repoya ekle:
