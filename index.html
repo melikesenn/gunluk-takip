@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Günlük Takip">
+  <title>Günlük Takip</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>Günlük Takip</h1>
+        <p class="subtitle">İngilizce · Su · Yemek · Spor</p>
+      </div>
+      <div class="date-box">
+        <label for="dateInput">Tarih</label>
+        <input type="date" id="dateInput">
+      </div>
+    </header>
+
+    <section class="summary" id="summary">
+      <div class="stat"><span class="stat-label">Su</span><strong id="sumWater">0 ml</strong></div>
+      <div class="stat"><span class="stat-label">İngilizce</span><strong id="sumEnglish">0 dk</strong></div>
+      <div class="stat"><span class="stat-label">Spor</span><strong id="sumSport">0 dk</strong></div>
+      <div class="stat"><span class="stat-label">Öğün</span><strong id="sumMeals">0</strong></div>
+    </section>
+
+    <section class="card energy-card" id="energyCard">
+      <div class="card-head">
+        <h2>⚖️ Enerji Dengesi</h2>
+        <span class="pill" id="energyPill">—</span>
+      </div>
+
+      <details class="profile">
+        <summary>Profil ve hedef ayarları</summary>
+        <form id="profileForm" class="profile-grid">
+          <label>Cinsiyet
+            <select id="profileGender">
+              <option value="female">Kadın</option>
+              <option value="male">Erkek</option>
+            </select>
+          </label>
+          <label>Yaş
+            <input id="profileAge" type="number" min="10" max="100" step="1">
+          </label>
+          <label>Boy (cm)
+            <input id="profileHeight" type="number" min="100" max="250" step="1">
+          </label>
+          <label>Kilo (kg)
+            <input id="profileWeight" type="number" min="30" max="300" step="0.1">
+          </label>
+          <label>Hedef kilo (kg)
+            <input id="profileTarget" type="number" min="30" max="300" step="0.1">
+          </label>
+          <label>Aktivite düzeyi
+            <select id="profileActivity">
+              <option value="1.2">Hareketsiz</option>
+              <option value="1.375">Hafif aktif</option>
+              <option value="1.55">Orta aktif</option>
+              <option value="1.725">Çok aktif</option>
+              <option value="1.9">Aşırı aktif</option>
+            </select>
+          </label>
+          <label>Hedef hız
+            <select id="profileRate">
+              <option value="0">Korumak</option>
+              <option value="250">Haftada 0.25 kg</option>
+              <option value="500">Haftada 0.5 kg</option>
+              <option value="750">Haftada 0.75 kg</option>
+              <option value="1000">Haftada 1 kg</option>
+            </select>
+          </label>
+          <label>Hedef tarih (opsiyonel)
+            <input id="profileDeadline" type="date">
+          </label>
+          <button class="btn" type="submit">Kaydet</button>
+        </form>
+        <p class="hint">
+          Kalori ihtiyacı Mifflin-St Jeor formülüyle tahmin edilir. Spor ayrıca eklendiği için
+          aktivite düzeyini günlük hareketine göre seç; çift sayım olmasın. 2027’de 29 Şubat yok;
+          en yakın 29 Şubat 2028. Hedef tarihi istediğin gibi değiştirebilirsin. Bu tıbbi tavsiye değildir.
+        </p>
+      </details>
+
+      <div class="energy-grid">
+        <div class="energy-stat"><span>Alınan</span><strong id="energyIn">0 kcal</strong></div>
+        <div class="energy-stat"><span>Harcanan</span><strong id="energyOut">0 kcal</strong></div>
+        <div class="energy-stat"><span>Açık / fazla</span><strong id="energyBalance">0 kcal</strong></div>
+        <div class="energy-stat"><span>Tahmini değişim</span><strong id="energyChange">0 g</strong></div>
+        <div class="energy-stat"><span>Hedefe kalan</span><strong id="energyLeft">—</strong></div>
+        <div class="energy-stat"><span>Hedef günlük açık</span><strong id="energyTargetDeficit">—</strong></div>
+      </div>
+      <p class="energy-breakdown" id="energyBreakdown"></p>
+      <p class="energy-note" id="energyNote"></p>
+    </section>
+
+    <section class="card review-card">
+      <div class="card-head">
+        <h2>📋 Günlük Değerlendirme</h2>
+        <span class="pill" id="reviewPill">—</span>
+      </div>
+
+      <ul class="review-list" id="reviewList"></ul>
+
+      <div class="energy-grid review-totals">
+        <div class="energy-stat"><span>Toplam açık</span><strong id="totalDeficit">0 kcal</strong></div>
+        <div class="energy-stat"><span>Tahmini toplam değişim</span><strong id="totalChange">0 kg</strong></div>
+        <div class="energy-stat"><span>Ortalama günlük açık</span><strong id="avgDeficit">—</strong></div>
+        <div class="energy-stat"><span>Hedefe tahmini tarih</span><strong id="goalDate">—</strong></div>
+        <div class="energy-stat"><span>Hedefe kalan</span><strong id="reviewLeft">—</strong></div>
+        <div class="energy-stat"><span>Kayıtlı gün</span><strong id="recordedDays">0</strong></div>
+      </div>
+
+      <p class="hint">
+        Protein takibi yapılmıyor. Kilo verirken kas kaybını azaltmak için günde yaklaşık
+        <strong id="proteinGoal">—</strong> protein hedefleyebilirsin (1.6 g/kg).
+        Toplam açık yalnızca kalorisi girilmiş günlerden hesaplanır; eksik günler sonucu değiştirir.
+      </p>
+    </section>
+
+    <section class="card history-card" id="historyCard">
+      <div class="card-head">
+        <h2>📅 Gidişat</h2>
+        <span class="pill" id="historyPill">0 gün</span>
+      </div>
+
+      <div class="history-controls">
+        <label>Başlangıç
+          <input type="date" id="historyStart">
+        </label>
+        <label>Bitiş
+          <input type="date" id="historyEnd">
+        </label>
+        <div class="history-actions">
+          <button type="button" class="btn ghost small" id="historyWeek">Son 7 gün</button>
+          <button type="button" class="btn ghost small" id="historyMonth">Son 30 gün</button>
+          <button type="button" class="btn ghost small" id="historyAll">Hedefe kadar</button>
+        </div>
+      </div>
+
+      <div class="energy-grid history-summary" id="historySummary"></div>
+      <div class="history-list" id="historyList"></div>
+      <p class="hint" id="historyHint"></p>
+    </section>
+
+    <div class="toolbar">
+      <button id="exportBtn" class="btn ghost">Dışa aktar</button>
+      <button id="importBtn" class="btn ghost">İçe aktar</button>
+      <button id="resetBtn" class="btn danger">Günü temizle</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+
+    <main class="grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>📘 İngilizce</h2>
+          <span class="pill" id="englishPill">0 dk</span>
+        </div>
+        <form id="englishForm" class="form">
+          <input id="englishActivity" placeholder="Örn. kelime çalıştım" required>
+          <div class="row">
+            <input id="englishMinutes" type="number" min="1" value="15" aria-label="Dakika">
+            <input id="englishNote" placeholder="Not (isteğe bağlı)">
+          </div>
+          <button class="btn" type="submit">Ekle</button>
+        </form>
+
+        <div class="wordbox">
+          <div class="card-head">
+            <h3>Günün kelimeleri</h3>
+            <span class="pill" id="wordsPill">0 / 5</span>
+          </div>
+          <div id="wordList" class="word-list"></div>
+          <p class="hint" id="wordNote"></p>
+        </div>
+
+        <details class="hint-box archive-box" id="archiveBox">
+          <summary>Öğrenme arşivim <span class="pill" id="archivePill">0</span></summary>
+          <div id="archiveList" class="archive-list"></div>
+
+          <div class="quiz" id="quizBox">
+            <div class="quiz-head">
+              <strong>Arşiv quiz</strong>
+              <button type="button" class="btn ghost small" id="quizStart">Quiz başlat</button>
+            </div>
+            <div class="quiz-body" id="quizBody"></div>
+          </div>
+        </details>
+
+        <ul class="list" id="englishList"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>💧 Su</h2>
+          <span class="pill" id="waterPill">0 / 2000 ml</span>
+        </div>
+        <div class="progress"><div id="waterBar"></div></div>
+        <form id="waterForm" class="form">
+          <div class="row">
+            <input id="waterMl" type="number" min="1" value="250" aria-label="Mililitre">
+            <button class="btn" type="submit">Ekle</button>
+          </div>
+          <div class="quick">
+            <button type="button" class="chip" data-ml="250">+250</button>
+            <button type="button" class="chip" data-ml="500">+500</button>
+            <button type="button" class="chip" data-ml="750">+750</button>
+          </div>
+        </form>
+        <ul class="list" id="waterList"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>🍽️ Yemek</h2>
+          <span class="pill" id="mealsPill">0 öğün</span>
+        </div>
+        <form id="mealsForm" class="form">
+          <select id="mealPreset" aria-label="Hazır yemek seç">
+            <option value="">Hazır yemek seç (opsiyonel)</option>
+          </select>
+          <div class="row">
+            <select id="mealType" aria-label="Öğün türü">
+              <option>Kahvaltı</option>
+              <option>Öğle</option>
+              <option>Akşam</option>
+              <option>Ara öğün</option>
+            </select>
+            <input id="mealText" placeholder="Ne yedin?" required>
+          </div>
+          <div class="row">
+            <input id="mealKcal" type="number" min="0" step="1" placeholder="Kalori (kcal, opsiyonel)">
+            <button class="btn" type="submit">Ekle</button>
+          </div>
+          <p class="hint">Listeden seçersen kalori otomatik gelir. Kalori girmezsen 0 sayılır; sonradan listeden “+ kcal” ile ekleyebilirsin.</p>
+          <details class="hint-box">
+            <summary>Kalori nasıl bulunur?</summary>
+            <ul>
+              <li>Listeden yemek seç → kalori otomatik gelir; porsiyon farklıysa değeri düzelt.</li>
+              <li>Paketli ürün → ambalajdaki “enerji (kcal)” değerini yediğin porsiyon için gir.</li>
+              <li>Ev yemeği → Yazio, MyFitnessPal veya FatSecret’ta ara, 1 porsiyonun kalorisini yaz.</li>
+              <li>Restoran → menüde kalori yazıyorsa onu kullan.</li>
+              <li>Emin değilsen tahmini gir; boş bırakırsan günlük toplam eksik hesaplanır.</li>
+            </ul>
+          </details>
+        </form>
+
+        <details class="hint-box food-box" id="foodBox">
+          <summary>Kendi yemek listem <span class="pill" id="foodCount">0</span></summary>
+          <div class="food-add">
+            <input id="foodName" placeholder="Yemek adı (örn. mercimek çorbası, 1 kase)" autocomplete="off">
+            <input id="foodKcal" type="number" min="1" step="1" placeholder="kcal" autocomplete="off">
+            <button id="foodAddBtn" class="btn" type="button">Ekle</button>
+          </div>
+          <div class="food-chips" id="customFoodList"></div>
+          <p class="hint">
+            Eklediğin yemekler üstteki listede “Kendi yemeklerim” altında görünür.
+            Chip’e tıklayınca forma gelir; ✕ ile listeden çıkarabilirsin.
+          </p>
+        </details>
+
+        <ul class="list" id="mealsList"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>🏃 Spor</h2>
+          <span class="pill" id="sportPill">0 dk</span>
+        </div>
+        <form id="sportForm" class="form">
+          <div class="row">
+            <input id="sportName" placeholder="Örn. yürüyüş" required>
+            <input id="sportMinutes" type="number" min="1" value="30" aria-label="Dakika">
+          </div>
+          <div class="row">
+            <input id="sportKcal" type="number" min="0" step="1" placeholder="Yakılan kcal (opsiyonel)">
+            <button class="btn" type="submit">Ekle</button>
+          </div>
+          <p class="hint" id="sportEstimate">Boş bırakırsan isimden tahmin edilir: yürüyüş, koşu, bisiklet, yüzme, ağırlık, yoga, ip, dans.</p>
+        </form>
+        <ul class="list" id="sportList"></ul>
+      </section>
+    </main>
+
+    <footer>
+      Veriler bu tarayıcıda saklanır. iPhone’da Safari → Paylaş → <strong>Ana Ekrana Ekle</strong>
+      ile kısayol oluşturabilirsin. Cihaz değiştirirken veya yedek için <strong>Dışa aktar</strong>
+      kullan; verileri ara ara yedeklemeyi unutma.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
